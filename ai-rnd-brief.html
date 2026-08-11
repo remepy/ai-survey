@@ -1,0 +1,177 @@
+<title>AI in R&D — Management Brief</title>
+<style>
+  :root{
+    --paper:#f4f7f6; --panel:#ffffff; --ink:#17211f; --ink-soft:#48544f; --ink-faint:#7d8783;
+    --line:#e3e7e2; --line-strong:#d3d8d2;
+    --teal:#127c74; --teal-soft:#dcefec; --teal-deep:#0b5a53;
+    --green:#3f8f57; --green-soft:#dcefe0;
+    --amber:#c9772f; --amber-soft:#f6e6d3;
+    --shadow:0 1px 2px rgba(23,33,31,.04),0 10px 30px rgba(23,33,31,.06);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--paper:#0e1413;--panel:#161f1d;--ink:#eef2f0;--ink-soft:#aeb9b5;--ink-faint:#7d8783;
+    --line:#26302d;--line-strong:#33403c;--teal:#45c0b5;--teal-soft:#123d38;--teal-deep:#7ad5cb;
+    --green:#6fca86;--green-soft:#17331f;--amber:#e0954f;--amber-soft:#3a2a17;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 34px rgba(0,0,0,.4);}
+  }
+  :root[data-theme="light"]{--paper:#f4f7f6;--panel:#fff;--ink:#17211f;--ink-soft:#48544f;--ink-faint:#7d8783;--line:#e3e7e2;--line-strong:#d3d8d2;--teal:#127c74;--teal-soft:#dcefec;--teal-deep:#0b5a53;--green:#3f8f57;--green-soft:#dcefe0;--amber:#c9772f;--amber-soft:#f6e6d3;--shadow:0 1px 2px rgba(23,33,31,.04),0 10px 30px rgba(23,33,31,.06);}
+  :root[data-theme="dark"]{--paper:#0e1413;--panel:#161f1d;--ink:#eef2f0;--ink-soft:#aeb9b5;--ink-faint:#7d8783;--line:#26302d;--line-strong:#33403c;--teal:#45c0b5;--teal-soft:#123d38;--teal-deep:#7ad5cb;--green:#6fca86;--green-soft:#17331f;--amber:#e0954f;--amber-soft:#3a2a17;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 34px rgba(0,0,0,.4);}
+
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--paper); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5;
+    -webkit-font-smoothing:antialiased; }
+  .sheet{ max-width:920px; margin:0 auto; padding:clamp(24px,4vw,44px) clamp(20px,4vw,44px) 56px; }
+
+  /* masthead */
+  .mast{ display:flex; align-items:flex-start; justify-content:space-between; gap:20px;
+    border-bottom:2px solid var(--teal); padding-bottom:16px; margin-bottom:8px; flex-wrap:wrap; }
+  .wordmark{ font-family:Georgia,serif; font-weight:600; font-size:22px; letter-spacing:-.01em; color:var(--teal); display:flex; align-items:center; gap:9px; }
+  .wordmark .dot{ width:11px; height:11px; border-radius:50%; background:var(--teal); display:inline-block; }
+  .doc-meta{ text-align:right; font-size:12px; color:var(--ink-faint); line-height:1.6; }
+  .doc-meta b{ color:var(--ink-soft); font-weight:600; }
+
+  h1{ font-family:Georgia,"Times New Roman",serif; font-weight:600; font-size:clamp(26px,4vw,38px);
+    line-height:1.08; letter-spacing:-.015em; margin:22px 0 6px; text-wrap:balance; }
+  .sub{ font-size:clamp(15px,1.9vw,17px); color:var(--ink-soft); margin:0 0 4px; max-width:62ch; }
+  .method{ font-size:13px; color:var(--ink-faint); margin:10px 0 0; padding:10px 14px;
+    background:var(--panel); border:1px solid var(--line); border-radius:9px; }
+  .method b{ color:var(--ink-soft); }
+
+  section{ margin-top:26px; }
+  .h{ display:flex; align-items:baseline; gap:10px; margin-bottom:12px; }
+  .h .tick{ font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    padding:3px 9px; border-radius:20px; }
+  .tick.good{ color:var(--green); background:var(--green-soft); }
+  .tick.gap{ color:var(--amber); background:var(--amber-soft); }
+  .tick.risk{ color:var(--teal); background:var(--teal-soft); }
+  h2{ font-family:Georgia,serif; font-weight:600; font-size:clamp(18px,2.4vw,23px); margin:0; letter-spacing:-.01em; }
+
+  .row{ display:grid; grid-template-columns:1.15fr .85fr; gap:16px; }
+  @media (max-width:680px){ .row{ grid-template-columns:1fr; } }
+
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:13px; padding:16px 18px; box-shadow:var(--shadow); height:100%; }
+  .card.good{ border-top:3px solid var(--green); }
+  .card.risk{ border-top:3px solid var(--teal); }
+
+  ul.pts{ margin:0; padding:0; list-style:none; display:grid; gap:10px; }
+  ul.pts li{ font-size:14.5px; color:var(--ink-soft); padding-left:20px; position:relative; line-height:1.45; }
+  ul.pts li::before{ content:""; position:absolute; left:2px; top:.55em; width:7px; height:7px; border-radius:50%; background:var(--c,var(--teal)); }
+  ul.pts li b{ color:var(--ink); font-weight:600; }
+  .good ul.pts li::before{ background:var(--green); }
+  .risk ul.pts li::before{ background:var(--teal); }
+
+  /* barriers grid */
+  .barriers{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:680px){ .barriers{ grid-template-columns:1fr; } }
+  .barrier{ background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--amber);
+    border-radius:0 11px 11px 0; padding:14px 16px; box-shadow:var(--shadow); }
+  .barrier h3{ font-size:14.5px; margin:0 0 4px; color:var(--ink); }
+  .barrier p{ font-size:13.5px; color:var(--ink-soft); margin:0; line-height:1.45; }
+  .barrier .want{ display:block; margin-top:7px; font-size:12.5px; color:var(--amber); font-weight:600; }
+
+  .risk-note{ font-size:14.5px; color:var(--ink-soft); margin:0; }
+  .risk-note b{ color:var(--ink); }
+
+  /* the ask */
+  .ask{ margin-top:28px; background:var(--teal); color:#fff; border-radius:16px; padding:clamp(20px,3vw,28px); }
+  .ask .lab{ font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; opacity:.8; margin:0 0 4px; }
+  .ask h2{ color:#fff; margin:0 0 16px; font-size:clamp(20px,3vw,26px); }
+  .asks{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:680px){ .asks{ grid-template-columns:1fr; } }
+  .ask-item{ background:rgba(255,255,255,.12); border-radius:12px; padding:16px 18px; }
+  .ask-item .n{ font-family:Georgia,serif; font-size:22px; font-weight:600; opacity:.6; }
+  .ask-item h3{ font-size:16px; margin:2px 0 6px; color:#fff; }
+  .ask-item p{ font-size:13.5px; color:rgba(255,255,255,.9); margin:0; line-height:1.45; }
+
+  .bottom{ margin-top:22px; padding:16px 18px; border:1px dashed var(--line-strong); border-radius:12px;
+    font-family:Georgia,serif; font-size:clamp(15px,2vw,18px); font-style:italic; color:var(--ink); line-height:1.45; }
+  .bottom b{ font-style:normal; color:var(--teal); }
+
+  .foot{ margin-top:26px; padding-top:12px; border-top:1px solid var(--line); font-size:11.5px; color:var(--ink-faint); }
+
+  @media print{ body{ background:#fff; } .sheet{ padding:0; } .card,.barrier,.ask{ box-shadow:none; } }
+</style>
+
+<div class="sheet">
+
+  <div class="mast">
+    <div class="wordmark"><span class="dot"></span>Remepy</div>
+    <div class="doc-meta"><b>Management Brief · AI in R&amp;D</b><br>Prepared for Executive Leadership<br>Prepared by Raz Vakil · July 2026</div>
+  </div>
+
+  <h1>AI in R&amp;D: what we heard, and what R&amp;D needs</h1>
+  <p class="sub">R&amp;D has adopted AI and it's already paying off. To turn today's individual wins into a team-wide advantage, they need two things: a shared, compliant standard, and dedicated time to build. This brief relays what R&amp;D raised in interviews.</p>
+  <p class="method"><b>Basis:</b> 1:1 interviews with R&amp;D team leads across Frontend, Backend and QA, plus a selection of developers.</p>
+
+  <div class="row" style="margin-top:26px;">
+    <div>
+      <div class="h"><span class="tick good">Working well</span><h2>A solid, proven foundation</h2></div>
+      <div class="card good">
+        <ul class="pts">
+          <li><b>AI as a coding assistant is a universal win</b> — it works well for everyone across R&amp;D and is already part of daily work.</li>
+          <li><b>Advanced users go further</b> — some already build with <b>skills and MCPs</b> to extend what AI can do for them.</li>
+          <li>The base is strong: this is about <b>deepening</b> adoption, not starting it.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="h"><span class="tick risk">Risks</span><h2>Nothing blocking</h2></div>
+      <div class="card risk">
+        <p class="risk-note"><b>R&amp;D raised no material risks</b> with how they use AI today — so the immediate opportunity is enablement. One caveat: a company-wide policy still needs to define which tools are <b>approved and compliant for our regulated environment</b> (see recommendations).</p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="h"><span class="tick gap">Where we're stuck</span><h2>Gaps &amp; barriers R&amp;D raised</h2></div>
+    <div class="barriers">
+      <div class="barrier">
+        <h3>Code review is the #1 friction</h3>
+        <p>Reviews take too much time and effort and slow down iteration.</p>
+        <span class="want">Most-requested fix: AI code-review bots for first-pass review</span>
+      </div>
+      <div class="barrier">
+        <h3>Skills stay siloed</h3>
+        <p>Good skills exist but aren't shared — co-editing one needs a full PR + code review, so people reinvent the wheel.</p>
+        <span class="want">Wants: an easy way to share &amp; co-own skills</span>
+      </div>
+      <div class="barrier">
+        <h3>No tooling standard</h3>
+        <p>No shared guidance on which tools and models are best, so effort and quality vary across people.</p>
+        <span class="want">Wants: converge on a best-in-class standard</span>
+      </div>
+      <div class="barrier">
+        <h3>AI isn't connected to their tools</h3>
+        <p>AI lives in a separate window; developers want it wired into the systems they actually work in, so it can act across the toolchain — for example, Figma and Jira.</p>
+        <span class="want">Figma: read &amp; compare design screens · Jira: auto-open tickets when work needs one</span>
+      </div>
+      <div class="barrier" style="grid-column:1 / -1;">
+        <h3>Untapped potential</h3>
+        <p>Several say they use AI <b>less than they'd like</b> — some can't find how to extract more value (especially from skills), others feel AI's contribution quality is still limited for their work. Both point to enablement and shared know-how, not lack of interest.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="ask">
+    <p class="lab">Recommendations</p>
+    <h2>Two decisions to unlock the next level</h2>
+    <div class="asks">
+      <div class="ask-item">
+        <div class="n">1</div>
+        <h3>Establish an AI standard &amp; policy</h3>
+        <p>Two parts: align on the best tools and models, <b>and</b> define which are approved and compliant for our regulated environment — developed jointly with Legal &amp; Regulatory. Plus shared norms for how skills are built and shared.</p>
+      </div>
+      <div class="ask-item">
+        <div class="n">2</div>
+        <h3>Commit dedicated time &amp; attention</h3>
+        <p>Protected time and clear ownership to build what R&amp;D asked for: shared skills, code-review automation, and Jira/IDE integration. This won't happen on nights and weekends.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="bottom">Bottom line: <b>the tools already work — the gains being left on the table are organizational.</b> Faster reviews, reusable skills, and standardized, compliant tooling need a small, deliberate investment: something to align on, and time to build it.</p>
+
+  <p class="foot">Confidential · Internal · Based on qualitative R&amp;D interviews (Frontend, Backend, QA leads + developers). Themes reflect recurring points raised; individual responses kept anonymous.</p>
+
+</div>
